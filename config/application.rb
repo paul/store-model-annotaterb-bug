@@ -20,6 +20,45 @@ Bundler.require(*Rails.groups)
 
 module StoreModelAnnotaterb
   class Application < Rails::Application
+    # Always use UTC
+    ENV["TZ"] = "UTC"
+    config.time_zone = "UTC"
+
+    config.generators do |g|
+      g.test_framework :rspec
+
+      g.helper false
+      g.system_tests false
+
+      # Don't generate specs for these
+      g.model_specs false
+      g.controller_specs false
+      g.helper_specs false
+      g.routing_specs false
+      g.view_specs false
+
+      g.after_generate do |files|
+        # If we generated with -p (pretend), the files won't exist, so no need to process them
+        parsable_files = files.filter { |file| File.exist?(file) && file.end_with?(".rb") }
+        next if parsable_files.empty?
+
+        # After generating files, automatically fix them with rubocop
+        system(
+          *%w[bundle
+              exec
+              rubocop
+              --autocorrect-all
+              --fail-level=E
+              --format=quiet
+              --no-display-cop-names],
+          *parsable_files,
+          exception: true,
+        )
+
+        # Annotate any models/fixtures/factores we generate after the migration has run
+        system(*%w[bundle exec annotaterb models], exception: true)
+      end
+    end
     # Initialize configuration defaults for originally generated Rails version.
     config.load_defaults 8.0
 
