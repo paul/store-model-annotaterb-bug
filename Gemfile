@@ -93,3 +93,5 @@ group :development do
   gem "overmind", "~> 2.5"
   gem "ruby-lsp", "~> 0.26", require: false
 end
+
+gem "store_model", "~> 4.4"
