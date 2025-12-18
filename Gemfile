@@ -78,7 +78,7 @@ group :development, :test do
   gem "bundle-audit", "~> 0.2", require: false
   gem "database_consistency", "~> 2.1", require: false
   gem "reek", "~> 6.5", require: false
-  gem "rubocop", "~> 1.81", require: false
+  gem "rubocop", "~> 1.82", require: false
   gem "rubocop-factory_bot", "~> 2.28", require: false
   gem "rubocop-performance", "~> 1.26", require: false
   gem "rubocop-rails", "~> 2.34", require: false
